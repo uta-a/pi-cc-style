@@ -125,7 +125,7 @@ pi は何も確認せずにツールを実行します。これは Claude Code �
 |---|---|
 | `headerTitle` | ヘッダーの名前。`"Claude Code"` にもできる（バージョンは pi のもの） |
 | `header` / `spinner` / `turnDuration` / `prompt` / `tools` / `messages` | 各要素の置き換えを個別に止める |
-| `modeCycle` | shift+tab で権限モードを切り替える。`false` にすると shift+tab は pi の thinking レベル切り替えに戻る |
+| `modeCycle` | shift+tab で権限モードを切り替える。`false` にすると shift+tab は pi の thinking レベル切り替えに戻り、モードは `permissionMode` のまま固定される。このとき入力欄の下に bypass permissions は表示せず、ほかのモードも `(shift+tab to cycle)` を付けずに表示する |
 | `permissionMode` | 起動時の権限モード（`default`（`manual` も可）/ `acceptEdits` / `plan` / `bypassPermissions`）。認識できない値は `default` になり、起動時に警告します |
 
 ## pi 内部への変更

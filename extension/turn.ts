@@ -59,11 +59,12 @@ export function renderTurnSummary(p: Palette, data: TurnEntryData, now = Date.no
  * followed by a faint `(shift+tab to cycle)`, then "esc to interrupt" while working; with the
  * manual mode and nothing running, "? for shortcuts". Items are joined by a faint " · ".
  */
-export function renderPromptFooter(p: Palette, mode: PermissionMode, busy: boolean, width = Infinity): string {
+export function renderPromptFooter(p: Palette, mode: PermissionMode, busy: boolean, width = Infinity, cycle = true): string {
 	const items: string[] = [];
-	if (mode !== "default") {
+	// Without the cycle the mode is fixed: bypass is pi's own behaviour and needs no indicator.
+	if (mode !== "default" && (cycle || mode !== "bypassPermissions")) {
 		const info = MODE_INFO[mode];
-		items.push(`${p.fg(info.color, `${info.symbol} ${info.indicator} on`)}${p.dim(" (shift+tab to cycle)")}`);
+		items.push(`${p.fg(info.color, `${info.symbol} ${info.indicator} on`)}${cycle ? p.dim(" (shift+tab to cycle)") : ""}`);
 	}
 	if (busy) items.push(p.dim("esc to interrupt"));
 	if (items.length === 0) items.push(p.dim("? for shortcuts"));

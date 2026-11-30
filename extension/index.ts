@@ -278,7 +278,7 @@ export default function piCcStyle(pi: ExtensionAPI) {
 				"cc-style-hints",
 				(widgetTui) => {
 					tui = widgetTui;
-					return new Lines((width) => (prompting > 0 ? [] : [renderPromptFooter(palette(), permissions.mode, turnStartedAt !== undefined, width)]));
+					return new Lines((width) => (prompting > 0 ? [] : [renderPromptFooter(palette(), permissions.mode, turnStartedAt !== undefined, width, getSettings().modeCycle)]));
 				},
 				{ placement: "belowEditor" },
 			);

@@ -356,6 +356,10 @@ test("turn summary and prompt footer", () => {
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "acceptEdits", false)), "  ⏵⏵ accept edits on (shift+tab to cycle)");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "plan", true)), "  ⏸ plan mode on (shift+tab to cycle) · esc to interrupt");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", false, 36)).length, 36);
+	// Without modeCycle the mode is fixed: bypass (pi's own behaviour) is not shown, the others lose the hint.
+	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", false, Infinity, false)), "  ? for shortcuts");
+	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", true, Infinity, false)), "  esc to interrupt");
+	assert.equal(stripTerminalSequences(renderPromptFooter(p, "acceptEdits", false, Infinity, false)), "  ⏵⏵ accept edits on");
 });
 
 test("! commands and compaction", () => {
