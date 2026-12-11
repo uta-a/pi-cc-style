@@ -278,7 +278,11 @@ export default function piCcStyle(pi: ExtensionAPI) {
 				"cc-style-hints",
 				(widgetTui) => {
 					tui = widgetTui;
-					return new Lines((width) => (prompting > 0 ? [] : [renderPromptFooter(palette(), permissions.mode, turnStartedAt !== undefined, width, getSettings().modeCycle)]));
+					return new Lines((width) => {
+					if (prompting > 0) return [];
+					const footer = renderPromptFooter(palette(), permissions.mode, turnStartedAt !== undefined, width, getSettings().modeCycle);
+					return footer === "" ? [] : [footer];
+				});
 				},
 				{ placement: "belowEditor" },
 			);

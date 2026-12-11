@@ -26,7 +26,6 @@ pi の見た目と UI の挙動を Claude Code 2.1.330 に合わせる pi 拡張
 ────────────────────────────────────────────────────────────────────
 ❯ Try "how does session.ts work?"
 ────────────────────────────────────────────────────────────────────
-  ? for shortcuts
 ```
 
 参照元は手元の公式バイナリ（`~/.local/share/claude/versions/2.1.330`）に埋め込まれた JS です。Claude Code のコードは同梱せず、文言・記号・色・タイミングを読み取って独立に実装しています。対応関係は [docs/claude-code-reference.md](docs/claude-code-reference.md) にあります。
@@ -48,7 +47,7 @@ pi の見た目と UI の挙動を Claude Code 2.1.330 に合わせる pi 拡張
 | ターン終了 | `✻ Cooked for 1m 5s`（動詞8語からメッセージごとに決まる） |
 | 中断・エラー | `  ⎿  Interrupted · What should Claude do instead?`、API エラーは warning 色の `⏺` 行 |
 | 入力欄 | 上下だけの罫線（`promptBorder`、`!` で始まると `bashBorder`）、`❯` の前置き（作業中だけ薄く）、セッションが空のあいだの `Try "…"` |
-| 入力欄の下 | `? for shortcuts` / `esc to interrupt`、権限モードは `⏵⏵ accept edits on (shift+tab to cycle)` のようにモードの色で |
+| 入力欄の下 | `esc to interrupt`、権限モードは `⏵⏵ accept edits on (shift+tab to cycle)` のようにモードの色で。何もなければ行ごと消える |
 | `!` コマンド | `! cmd` の帯と、`⎿` の下に3行までの出力 |
 | compaction | `⏺ Compact summary (ctrl+o to expand)`、展開で要約 |
 | 権限モード | shift+tab で manual → accept edits → plan → bypass permissions を切り替え。bash / edit / write の前に Claude Code の確認ダイアログを出す |

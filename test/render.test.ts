@@ -351,13 +351,13 @@ test("turn summary and prompt footer", () => {
 	assert.deepEqual(plain(renderTurnSummary(p, { id: "abc", durationMs: 65_000, endedAt: at }, at + 60_000)), [`✻ ${turnVerb("abc")} for 1m 5s · done ${formatDoneTime(at, at + 60_000)}`]);
 	assert.equal(formatDoneTime(at, at + 60_000, "en-US"), "3:04 PM");
 	assert.equal(formatDoneTime(at, at + 2 * 86_400_000, "en-US"), "Mon 3:04 PM");
-	assert.equal(stripTerminalSequences(renderPromptFooter(p, "default", false)), "  ? for shortcuts");
+	assert.equal(stripTerminalSequences(renderPromptFooter(p, "default", false)), "");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "default", true)), "  esc to interrupt");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "acceptEdits", false)), "  ⏵⏵ accept edits on (shift+tab to cycle)");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "plan", true)), "  ⏸ plan mode on (shift+tab to cycle) · esc to interrupt");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", false, 36)).length, 36);
 	// Without modeCycle the mode is fixed: bypass (pi's own behaviour) is not shown, the others lose the hint.
-	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", false, Infinity, false)), "  ? for shortcuts");
+	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", false, Infinity, false)), "");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "bypassPermissions", true, Infinity, false)), "  esc to interrupt");
 	assert.equal(stripTerminalSequences(renderPromptFooter(p, "acceptEdits", false, Infinity, false)), "  ⏵⏵ accept edits on");
 });

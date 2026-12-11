@@ -57,7 +57,8 @@ export function renderTurnSummary(p: Palette, data: TurnEntryData, now = Date.no
 /**
  * The row under the prompt (`ylt` with `yD`): the mode in its colour as `⏵⏵ accept edits on`
  * followed by a faint `(shift+tab to cycle)`, then "esc to interrupt" while working; with the
- * manual mode and nothing running, "? for shortcuts". Items are joined by a faint " · ".
+ * otherwise nothing (the row disappears). Items are joined by a faint " · ".
+ * Returns an empty string when there is nothing to show.
  */
 export function renderPromptFooter(p: Palette, mode: PermissionMode, busy: boolean, width = Infinity, cycle = true): string {
 	const items: string[] = [];
@@ -67,7 +68,7 @@ export function renderPromptFooter(p: Palette, mode: PermissionMode, busy: boole
 		items.push(`${p.fg(info.color, `${info.symbol} ${info.indicator} on`)}${cycle ? p.dim(" (shift+tab to cycle)") : ""}`);
 	}
 	if (busy) items.push(p.dim("esc to interrupt"));
-	if (items.length === 0) items.push(p.dim("? for shortcuts"));
+	if (items.length === 0) return "";
 	const line = `  ${items.join(p.dim(" · "))}`;
 	return Number.isFinite(width) ? clampLines([line], width)[0]! : line;
 }
