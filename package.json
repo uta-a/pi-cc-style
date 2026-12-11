@@ -1,6 +1,6 @@
 {
   "name": "pi-cc-style",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Claude Code 2.1.330 look and UI behaviour for pi: theme, welcome banner, messages, thinking, tool rows, diffs, spinner, prompt box, interrupts and turn summary",
   "type": "module",
   "license": "MIT",
